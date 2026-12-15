@@ -1,0 +1,39 @@
+{
+  "name": "@brajesh31-dev/glasshouse-index-ui",
+  "version": "1.0.0",
+  "description": "Three original glasshouse collection and light measurement instruments",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "exports": {
+    ".": "./glasshouse-index-ui.js",
+    "./bench-ledger": "./bench-ledger/bench-ledger.js",
+    "./light-integral": "./light-integral/light-integral.js",
+    "./day-window": "./day-window/day-window.js"
+  },
+  "files": [
+    "glasshouse-index-ui.js",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "bench-ledger/bench-ledger.js",
+    "light-integral/light-integral.js",
+    "day-window/day-window.js"
+  ],
+  "scripts": {
+    "test": "node --test tests/contracts.test.mjs",
+    "build": "node tools/build.mjs",
+    "test:packages": "node tools/verify-packages.mjs",
+    "test:browser": "node tools/browser-test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/glasshouse-index-ui.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
