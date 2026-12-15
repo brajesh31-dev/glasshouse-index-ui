@@ -7,7 +7,7 @@ import {createRequire} from 'node:module';
 
 const require=createRequire(import.meta.url);
 const {chromium}=require('playwright');
-const type={'.js':'text/javascript','.css':'text/css','.html':'text/html','.txt':'text/plain','.json':'application/json'};
+const type={'.js':'text/javascript','.css':'text/css','.html':'text/html','.txt':'text/plain','.json':'application/json','.png':'image/png','.svg':'image/svg+xml'};
 const dist=resolve('dist');
 const server=createServer(async(req,res)=>{
   try{
@@ -63,6 +63,21 @@ try{
     assert(await el.getByText('Measured 480 min · Target 1140 min · Overlap 180 min').isVisible());
    }
   }
+  assert.equal((await page.goto(origin+'/examples/bench-planner/')).status(),200);
+  assert.equal(await page.locator('#bench').textContent(),'Fern: A1; moss: B2; orchid: C2.');
+  assert.equal(await page.locator('#light').textContent(),'Light total: 10.80 mol/m².');
+  const planner=page.locator('glasshouse-bench-ledger');
+  if(mobile)await planner.getByRole('button',{name:'Preview move'}).tap();
+  else await planner.getByRole('button',{name:'Preview move'}).press('Enter');
+  assert.equal(await page.locator('#status').textContent(),'No committed edits yet.');
+  assert.equal(await page.locator('#bench').textContent(),'Fern: A1; moss: B2; orchid: C2.');
+  if(mobile)await planner.getByRole('button',{name:'Commit move'}).tap();
+  else await planner.getByRole('button',{name:'Commit move'}).press('Enter');
+  assert.equal(await page.locator('#bench').textContent(),'Fern: A2; moss: B2; orchid: C2.');
+  assert.equal(await page.locator('#status').textContent(),'Bench move committed.');
+  await page.locator('glasshouse-light-integral').getByLabel('Duration (hours)').fill('1.5');
+  assert.equal(await page.locator('#light').textContent(),'Light total: 1.35 mol/m².');
+  assert.equal(await page.locator('#status').textContent(),'Valid light measurement updated.');
   assert.deepEqual(faults,[]);await page.close();console.log(mobile?'390px touch + reduced motion: PASS':'1024px keyboard + pane glide + cancellation: PASS');
  }
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
