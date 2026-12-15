@@ -1,1 +1,12 @@
-See llms.txt.
+# Glasshouse Index UI
+
+> Three local controls for fictional bench occupancy, measured-light arithmetic and recurring clock windows. They do not operate real equipment.
+
+- [Documentation index](docs/README.md)
+- [Quickstart](QUICKSTART.md)
+- [Integration](docs/INTEGRATION.md)
+- [Interaction API](docs/INTERACTION.md)
+- [Light calculations](docs/LIGHT-CALCULATIONS.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Accessibility](ACCESSIBILITY.md)
+- [Verification](docs/VERIFICATION.md)
