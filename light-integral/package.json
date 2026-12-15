@@ -1,0 +1,24 @@
+{
+  "name": "@brajesh31-dev/glasshouse-index-ui-light-integral",
+  "version": "1.0.0",
+  "description": "Convert time-average PPFD and measured duration to daily light integral.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "exports": {
+    ".": "./light-integral.js"
+  },
+  "files": [
+    "light-integral.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/glasshouse-index-ui.git",
+    "directory": "light-integral"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
