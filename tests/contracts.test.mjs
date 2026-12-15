@@ -21,3 +21,5 @@ test('recurring windows overlap at either side of midnight without duplicates',(
  assert.equal(compareWindows('10:00','12:00','12:00','14:00').overlapMinutes,0);
  assert.throws(()=>compareWindows('24:00','11:00','09:00','13:00'),RangeError);
 });
+
+import './docs.test.mjs';
