@@ -1,0 +1,24 @@
+{
+  "name": "@brajesh31-dev/glasshouse-index-ui-bench-ledger",
+  "version": "1.0.0",
+  "description": "Preview and commit unique specimen bench assignments.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "exports": {
+    ".": "./bench-ledger.js"
+  },
+  "files": [
+    "bench-ledger.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/glasshouse-index-ui.git",
+    "directory": "bench-ledger"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
