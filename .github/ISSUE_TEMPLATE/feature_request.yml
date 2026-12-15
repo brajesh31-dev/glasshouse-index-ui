@@ -1,0 +1,27 @@
+name: Feature request
+description: Describe a useful glasshouse interface task
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional inputs. Do not post private growing data or credentials.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: "Who needs it and why?"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: "What existing control is closest?"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected outcome
+      description: "What should work without animation?"
+    validations:
+      required: true
