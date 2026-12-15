@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glasshouse Index · Bench planner</title>
+<style>
+:root{color-scheme:dark;background:#233a34;color:#e2f2de;font:1rem/1.55 system-ui,sans-serif}
+main{max-width:69rem;margin:0 auto;padding:1.1rem}
+a{color:#c5edc7}
+.rack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));gap:1rem;align-items:start}
+.readout{margin-top:1rem;padding:1rem;border:1px solid #92aa81;background:#324b40;border-radius:.5rem}
+button{min-height:2.75rem;font:inherit}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../../index.html">Glasshouse gallery</a> · <a href="../../docs/INTERACTION.md">Component API</a></p>
+<h1>Bench planner</h1>
+<p>Preview and commit a fictional bench move, or edit a supplied light measurement. The host reads committed states only. It does not communicate with a greenhouse or store any data.</p>
+<section class="rack" aria-label="Two browser instruments">
+<glasshouse-bench-ledger></glasshouse-bench-ledger>
+<glasshouse-light-integral></glasshouse-light-integral>
+</section>
+<section class="readout" aria-label="Current plan">
+<h2>Recorded state</h2>
+<p id="bench"></p>
+<p id="light"></p>
+<p id="status" role="status">No committed edits yet.</p>
+</section>
+</main>
+<script type="module">
+import '../../bench-ledger/bench-ledger.js';
+import '../../light-integral/light-integral.js';
+const ledger=document.querySelector('glasshouse-bench-ledger');
+const optic=document.querySelector('glasshouse-light-integral');
+const bench=document.querySelector('#bench');
+const light=document.querySelector('#light');
+const status=document.querySelector('#status');
+
+function render(){
+  const {fern,moss,orchid}=ledger.value;
+  bench.textContent='Fern: '+fern+'; moss: '+moss+'; orchid: '+orchid+'.';
+  const v=optic.value;
+  light.textContent='Light total: '+v.molPerSquareMetre.toFixed(2)+' mol/m².';
+}
+ledger.addEventListener('glasshouse-change',()=>{
+  render();
+  status.textContent='Bench move committed.';
+});
+optic.addEventListener('glasshouse-change',()=>{
+  render();
+  status.textContent='Valid light measurement updated.';
+});
+render();
+</script>
+</body>
+</html>
