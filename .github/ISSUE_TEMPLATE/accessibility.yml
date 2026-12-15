@@ -1,0 +1,27 @@
+name: Accessibility report
+description: Report a native input, focus, contrast or motion barrier
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional inputs. Do not post private growing data or credentials.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: "Identify the control, browser and input or assistive technology."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: "List the exact gestures or keyboard inputs and settings."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected outcome
+      description: "What result or action wasn't available?"
+    validations:
+      required: true
