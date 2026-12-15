@@ -1,0 +1,27 @@
+name: Documentation report
+description: Report a bad link or unclear unit, event or install
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional inputs. Do not post private growing data or credentials.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: "Give the exact guide and heading."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: "What did you try?"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected outcome
+      description: "What correction is needed?"
+    validations:
+      required: true
